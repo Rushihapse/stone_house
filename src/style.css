@@ -181,3 +181,13 @@
   .top .brand small,.venue-top .brand small{display:none}
   .top .reserve,.venue-top>.venue-button,.mobile-nav,.venue-menu-toggle{padding-inline:6px}
 }
+
+.telemetry .tour-label{white-space:nowrap}
+.telemetry strong{color:var(--ink);font-weight:650;letter-spacing:.08em;white-space:nowrap}
+@media(max-width:800px){
+  .hud{grid-template-columns:max-content minmax(0,1fr) max-content;gap:12px;padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right));background:linear-gradient(transparent,#090507 42%)}
+  .telemetry{gap:3px;letter-spacing:.14em}
+  .telemetry .tour-brand{display:none}
+  .telemetry strong{font-size:12px;letter-spacing:.04em;text-transform:none}
+  .hud .sound{min-height:44px}
+}

@@ -28,13 +28,26 @@ export function App() {
   const track=useRef<HTMLDivElement>(null)
   const sections=useRef<(HTMLElement|null)[]>([])
   useEffect(()=>{
+    let frame=0
+    let offsets:number[]=[]
+    let endOfTour=Infinity
+    const hospitality=document.getElementById('hospitality')
+    function measure(){
+      offsets=sections.current.map(section=>section?.offsetTop??Infinity)
+      endOfTour=hospitality ? hospitality.getBoundingClientRect().top+window.scrollY : Infinity
+      scheduleUpdate()
+    }
+    function scheduleUpdate(){
+      if(!frame)frame=requestAnimationFrame(update)
+    }
     function update(){
+      frame=0
       const y=window.scrollY
-      setTourVisible((document.getElementById('hospitality')?.getBoundingClientRect().top??Infinity)>window.innerHeight*.65)
-      const next=sections.current.findIndex(section=>section && section.offsetTop>y+1)
+      setTourVisible(endOfTour-y>window.innerHeight*.65)
+      const next=offsets.findIndex(top=>top>y+1)
       const index=next<0?chapters.length-1:Math.max(0,next-1)
-      const start=sections.current[index]?.offsetTop??0
-      const end=sections.current[index+1]?.offsetTop??start
+      const start=offsets[index]??0
+      const end=offsets[index+1]??start
       const fraction=end>start?Math.min(1,Math.max(0,(y-start)/(end-start))):0
       progress.current=flightStages[index]+((flightStages[index+1]??flightStages[index])-flightStages[index])*fraction
       const travel=progress.current
@@ -42,12 +55,16 @@ export function App() {
       track.current?.style.setProperty('--progress',String((index+fraction)/(chapters.length-1)))
       setChapter(index+(fraction>=.5?1:0))
     }
-    update()
-    window.addEventListener('scroll',update,{passive:true})
-    window.addEventListener('resize',update)
+    measure()
+    const observer=new ResizeObserver(measure)
+    for(const section of sections.current)if(section)observer.observe(section)
+    window.addEventListener('scroll',scheduleUpdate,{passive:true})
+    window.addEventListener('resize',measure)
     return ()=>{
-      window.removeEventListener('scroll',update)
-      window.removeEventListener('resize',update)
+      cancelAnimationFrame(frame)
+      observer.disconnect()
+      window.removeEventListener('scroll',scheduleUpdate)
+      window.removeEventListener('resize',measure)
       soundtrack.current?.close()
       soundtrack.current=undefined
     }
@@ -111,7 +128,7 @@ export function App() {
       <HomeDetails onReserve={()=>show('table')}/>
     </main>
     <div className="hud" hidden={!tourVisible}>
-      <div className="telemetry"><span>Stone House tour</span><span>{chapters[chapter].nav}</span></div>
+      <div className="telemetry"><span className="tour-label"><span className="tour-brand">Stone House </span>Tour</span><strong>{chapters[chapter].nav}</strong></div>
       <div className="track" ref={track} aria-hidden="true"><i/></div>
       <button className="sound" type="button" aria-pressed={sound} onClick={()=>void toggleSound()}>Sound {sound?'on':'off'}</button>
       {audioError && <span className="audio-error" role="status">Sound is unavailable on this browser.</span>}

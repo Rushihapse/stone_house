@@ -24,13 +24,15 @@ export function Flight({progress,stage:fixedStage}:{progress?:RefObject<number>;
     let renderer:ReturnType<typeof createVenueRenderer>
     let pointerX=0,pointerY=0,viewX=0,viewY=0
     const interactive=window.matchMedia('(pointer: fine)')
+    let compact=false, needsResize=true, sceneFade:Animation|undefined
     let videoPlaying=false
     const video=openingVideo.current
     let tried=false, frame=0, lastTick=-Infinity, drawn=-1
     const navigationGraphics=fixedStage===undefined?createNavigationGraphics(()=>{drawn=-1;lastTick=-Infinity}):undefined
     let current=fixedStage??progress?.current??0
     const resize=()=>{
-      const density=layers.clientWidth<800?1.15:1.5
+      compact=layers.clientWidth<800||!interactive.matches
+      const density=compact?1:1.5
       function fit(canvas:HTMLCanvasElement){
         const width=Math.max(1,canvas.clientWidth),height=Math.max(1,canvas.clientHeight)
         const scale=Math.min(window.devicePixelRatio||1,density,1440/width,900/height)
@@ -52,16 +54,18 @@ export function Flight({progress,stage:fixedStage}:{progress?:RefObject<number>;
         if(videoPlaying){video?.pause();videoPlaying=false}
         return
       }
-      if(now-lastTick<(fixedStage===undefined&&layers.clientWidth<800?26:16))return
-      const elapsed=Math.min(42,now-lastTick)
-      lastTick=now
+      const interval=compact&&current>.46 ? 1000/30 : 0
+      if(now-lastTick<interval-.75)return
+      const elapsed=Math.min(64,now-lastTick)
+      lastTick=interval&&elapsed<64 ? Math.max(now-interval,lastTick+interval) : now
       const target=fixedStage??progress?.current??0
       const reduced=motion.matches||fixedStage!==undefined
       const selected=reduced?flightStages.reduce<number>((best,next)=>Math.abs(next-target)<Math.abs(best-target)?next:best,0):target
       if(reduced)current=selected
       else current+=(selected-current)*(1-Math.exp(-elapsed/122))
       if(Math.abs(current-selected)<.001)current=selected
-      const resized=resize()
+      const resized=needsResize&&resize()
+      needsResize=false
       const stage=Math.min(flightStages[flightStages.length-1],Math.max(1,Math.round(current)))
       const still=motion.matches
       const nextX=still?0:viewX+(pointerX-viewX)*.18
@@ -75,7 +79,7 @@ export function Flight({progress,stage:fixedStage}:{progress?:RefObject<number>;
         else video?.pause()
       }
       const blend=reduced?1:smoothstep(0,440,now-dissolveStart)
-      fade.style.opacity=String(1-blend)
+      if(!compact)fade.style.opacity=String(1-blend)
       if(!resized && drawn===current && !moved && (reduced || stage!==3 || current<.66))return
       if(fixedStage===undefined){
         const opacity=1-smoothstep(.159,.272,current)
@@ -94,15 +98,22 @@ export function Flight({progress,stage:fixedStage}:{progress?:RefObject<number>;
       }
       if(arrival>0&&renderer){
         if(!reduced&&fadeContext&&previousStage&&previousStage!==stage&&Math.abs(previousStage-stage)===1){
-          renderer.render(previousStage,previousProgress,now/1000,models.width/models.height<1.34,[viewX,viewY])
-          fadeContext.drawImage(models,0,0)
-          dissolveStart=now
-          fade.style.opacity='1'
+          if(compact){
+            // Avoid copying the WebGL framebuffer to a 2D canvas on phones.
+            sceneFade?.cancel()
+            sceneFade=models.animate([{opacity:arrival*.66},{opacity:arrival}],{duration:240,easing:'ease-out'})
+          }else{
+            renderer.render(previousStage,previousProgress,now/1000,models.width/models.height<1.34,[viewX,viewY])
+            fadeContext.drawImage(models,0,0)
+            dissolveStart=now
+            fade.style.opacity='1'
+          }
         }
         previousStage=stage;previousProgress=localProgress
         renderer.render(stage,localProgress,reduced?0:now/1000,models.width/models.height<1.34,[viewX,viewY])
         models.style.opacity=String(arrival)
       }else{
+        sceneFade?.cancel()
         models.style.opacity='0'
         previousStage=0;dissolveStart=-Infinity;fade.style.opacity='0'
       }
@@ -149,12 +160,21 @@ export function Flight({progress,stage:fixedStage}:{progress?:RefObject<number>;
     pointerTarget.addEventListener('pointerleave',reset)
     const logoFrame=logo.current
     logoFrame?.addEventListener('load',refresh)
-    const observer=new ResizeObserver(refresh);observer.observe(layers)
+    const observer=new ResizeObserver(()=>{needsResize=true;refresh()})
+    observer.observe(layers)
+    observer.observe(models)
+    interactive.addEventListener('change',refreshLayout)
+    motion.addEventListener('change',refreshMotion)
+    function refreshLayout(){needsResize=true;fade.style.opacity='0';refresh()}
+    function refreshMotion(){sceneFade?.cancel();refresh()}
     document.addEventListener('visibilitychange',refresh)
     models.addEventListener('webglcontextlost',lose)
     models.addEventListener('webglcontextrestored',restore)
     frame=requestAnimationFrame(draw)
     return ()=>{
+      sceneFade?.cancel()
+      interactive.removeEventListener('change',refreshLayout)
+      motion.removeEventListener('change',refreshMotion)
       cancelAnimationFrame(frame);video?.pause();observer.disconnect();renderer?.close();navigationGraphics?.close()
       document.removeEventListener('visibilitychange',refresh)
       logoFrame?.removeEventListener('load',refresh)
