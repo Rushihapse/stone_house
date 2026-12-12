@@ -42,6 +42,7 @@ export function HomeDetails({onReserve}:{onReserve:()=>void}) {
       <a href="#orbit" className="brand"><img src="./stone-house-mark.webp" alt="" className="brand-mark" width={34} height={40}/><span>Stone House<small>Kitchen &middot; Bar &middot; Banquet</small></span></a>
       <a href={'tel:'+phone}>+91 91454 15577</a>
       <a href="#orbit">Back to top</a>
+      <p className="footer-credit">Developed and maintained by <strong>REDCYBERFOX</strong></p>
     </footer>
   </div>
 }

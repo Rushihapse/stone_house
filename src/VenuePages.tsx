@@ -153,6 +153,8 @@ export function VenueSite({page}:{page:VenuePage}) {
       <PageBody />
       <VenueMedia page={page}/>
     </main>
-    <footer className="venue-footer"><div><a className="brand" href="./index.html"><img src="./stone-house-mark.webp" alt="" className="brand-mark" width={34} height={40}/><span>Stone House<small>Kitchen &middot; Bar &middot; Banquet</small></span></a><p>{venueAddress}</p></div><div><a href={'tel:'+phone}>{phoneLabel}</a><a href={instagram} target="_blank" rel="noreferrer">Instagram ↗</a><a href={map} target="_blank" rel="noreferrer">Directions ↗</a></div></footer>
+    <footer className="venue-footer"><div><a className="brand" href="./index.html"><img src="./stone-house-mark.webp" alt="" className="brand-mark" width={34} height={40}/><span>Stone House<small>Kitchen &middot; Bar &middot; Banquet</small></span></a><p>{venueAddress}</p></div><div><a href={'tel:'+phone}>{phoneLabel}</a><a href={instagram} target="_blank" rel="noreferrer">Instagram ↗</a><a href={map} target="_blank" rel="noreferrer">Directions ↗</a></div>
+      <p className="footer-credit">Developed and maintained by <strong>REDCYBERFOX</strong></p>
+    </footer>
   </div>
 }

@@ -198,3 +198,12 @@
   .flight[data-venue-active=true]:has(.logo-intro) .flight-vignette{background:linear-gradient(0deg,#030102f2 3%,#06030570 31%,transparent 59%)}
   .flight[data-venue-active=true] .navigation-canvas{visibility:hidden}
 }
+
+.home-footer .footer-credit,.venue-footer .footer-credit{
+  flex:0 0 100%;margin:0;padding-top:14px;border-top:1px solid var(--line);
+  color:var(--muted);font-size:13px;line-height:1.5;text-align:center
+}
+.footer-credit strong{color:var(--ink);font-weight:700;white-space:nowrap}
+@media(max-width:600px){
+  .home-footer,.venue-footer{gap:12px;padding-inline:clamp(16px,5vw,24px)}
+}
