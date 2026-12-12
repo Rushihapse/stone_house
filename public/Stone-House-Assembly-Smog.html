@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stone House | Logo Assembly</title>
+<style>
+html,body{margin:0;background:#000;color:#f2c9bf;font-family:system-ui,sans-serif}
+main{height:400vh}
+.stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+svg{width:100%;height:100%;display:block}
+.controls{position:absolute;bottom:2rem;inset-inline:0;display:flex;justify-content:center;align-items:center;gap:1rem}
+button{background:#000;color:inherit;border:1px solid #744e47;border-radius:4px;padding:.55rem .9rem;font:inherit;cursor:pointer}
+output{font-size:.75rem;font-variant-numeric:tabular-nums;min-width:4em}
+body.embed main{height:100svh}
+body.embed .controls{display:none}
+body.embed svg{position:static;width:100%;max-width:100%;left:auto;transform:none}
+@media(max-width:650px){svg{position:absolute;width:155%;max-width:none;left:50%;transform:translateX(-50%)}}
+</style>
+<main id="journey">
+<div class="stage" id="stage">
+<svg id="art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="Stone House. Kitchen, Bar, Banquet.">
+<defs>
+  <linearGradient id="metal" gradientUnits="userSpaceOnUse" x1="300" y1="214" x2="352" y2="514">
+    <stop stop-color="#fdd8c5"/><stop offset=".13" stop-color="#a4574a"/>
+    <stop offset=".32" stop-color="#ffc5aa"/><stop offset=".37" stop-color="#a75448"/>
+    <stop offset=".52" stop-color="#673329"/><stop offset=".67" stop-color="#fbb69b"/>
+    <stop offset=".72" stop-color="#ffe1c8"/><stop offset=".77" stop-color="#925042"/>
+    <stop offset="1" stop-color="#e89c81"/>
+  </linearGradient>
+  <linearGradient id="side" x2="0" y2="1">
+    <stop stop-color="#9e5448"/><stop offset=".4" stop-color="#512821"/><stop offset="1" stop-color="#29100e"/>
+  </linearGradient>
+  <linearGradient id="sweep" gradientUnits="userSpaceOnUse" x1="-85" x2="85" y1="0" y2="0">
+    <stop stop-color="#ffb899" stop-opacity="0"/><stop offset=".38" stop-color="#ffd3b8" stop-opacity=".3"/>
+    <stop offset=".50" stop-color="#fff2db" stop-opacity=".95"/><stop offset=".58" stop-color="#ffc1a9" stop-opacity=".35"/>
+    <stop offset="1" stop-color="#ffb899" stop-opacity="0"/>
+  </linearGradient>
+  <path id="S" d="M61 7 57 25C51 8 42 1 29 1 14 1 10 10 11 18c1 12 13 17 26 22 17 6 28 11 28 23 0 13-12 20-33 20-13 0-24-3-32-8l5-18c3 14 12 25 28 25 16 0 22-8 20-17-2-11-13-14-26-19C9 40 1 32 1 20 1 7 13 0 31 0c12 0 22 3 30 7Z"/>
+  <path id="T" d="M3 0h82l3 19C82 7 72 1 59 1h-7v73q0 8 11 8v1H25v-1q11 0 11-8V1h-7C16 1 6 7 0 19Z"/>
+  <path id="O" fill-rule="evenodd" d="M40 0C62 0 81 16 81 41.5S62 83 40 83 0 67 0 41.5 18 0 40 0Zm0 1C21 1 15 19 15 41.5S21 82 40 82s26-18 26-40.5S59 1 40 1Z"/>
+  <path id="N" d="M0 0h18l43 73V10Q61 1 51 1V0h21v1Q62 1 62 10v64l5 9H48L11 14v59q0 9 10 9v1H0v-1q10 0 10-9V11Q7 1 0 1Z"/>
+  <path id="E" d="M0 0h66l4 20C63 8 55 1 41 1H24v35h11q13 0 19-15v32Q48 37 35 37H24v45h18q18 0 28-20l-4 21H0v-1q9 0 9-8V9Q9 1 0 1Z"/>
+  <path id="H" d="M0 0h33v1q-9 0-9 8v26h38V9q0-8-9-8V0h33v1q-9 0-9 8v65q0 8 9 8v1H53v-1q9 0 9-8V36H24v38q0 8 9 8v1H0v-1q9 0 9-8V9Q9 1 0 1Z"/>
+  <path id="U" d="M0 0h32q19 0 19 21v10q0 17 13 17 10 0 10-11V9q0-8-9-8V0h20v1q-10 0-10 8v43q0 31-32 31C19 83 9 69 9 53V9q0-8-9-8Zm24 1v51q0 29 23 29 27 0 27-29V42q-2 7-10 7-14 0-14-18V21Q50 1 32 1Z"/>
+  <g id="letters">
+    <use href="#S" x="70" y="231"/><use href="#T" x="138" y="231"/><use href="#O" x="231" y="231"/>
+    <use href="#N" x="317" y="231" transform="translate(317 0) scale(.94 1) translate(-317 0)"/><use href="#E" x="390" y="231"/>
+    <use href="#H" x="65" y="349" transform="translate(65 0) scale(.95 1) translate(-65 0)"/>
+    <use href="#O" x="152" y="349"/><use href="#U" x="235" y="349" transform="translate(235 0) scale(.98 1) translate(-235 0)"/>
+    <use href="#S" x="323" y="349"/><use href="#E" x="394" y="349"/>
+  </g>
+  <g id="arch" fill="none" stroke-width="4.1" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M513 330v-28a85 85 0 0 1 170 0v28M546 307v-13a52 52 0 0 1 104 0v13"/>
+    <path d="M514 293h32m104 0h32m-84-76v25m-38-16 13 22m63-22-13 22m-94 7 23 13m115-13-23 13"/>
+    <path d="M513 334v92a85 85 0 0 0 170 0v-92"/>
+  </g>
+  <g id="roof" fill="none" stroke-width="4.1" stroke-linejoin="round" stroke-linecap="round">
+    <path d="m492 345 106-67 107 67m-173-23v74m132-74v77m-91-6v-54a25 25 0 0 1 50 0v64m-91-58h41m-41 18h41m-41 18h41m50-36h41m-41 18h41m-41 18h41"/>
+    <circle cx="598.5" cy="298" r="2.3"/>
+  </g>
+  <g id="waves" fill="none" stroke-width="4.1" stroke-linecap="round">
+    <path d="M514 401c32-17 63-10 91-1 30 8 55 5 77-5M516 443c34-1 52-19 75-30 40-19 46 13 91 16m-163 24c34 3 58-16 86-22 25-6 46-2 75 9m-148 35c22 9 38 16 62 3 25-14 48-43 83-34m-85 35c26-11 46-12 71-3m-77 33c18-17 40-20 58-12"/>
+  </g>
+  <linearGradient id="edge" x2="0" y2="1">
+    <stop stop-color="#ffe3c7"/><stop offset=".46" stop-color="#eeb7a0" stop-opacity=".15"/>
+    <stop offset="1" stop-color="#ffc3a4" stop-opacity=".7"/>
+  </linearGradient>
+  <linearGradient id="polish" x1=".1" y1="0" x2=".35" y2="1">
+    <stop stop-color="#ffdfcb"/><stop offset=".22" stop-color="#dda18a"/>
+    <stop offset=".43" stop-color="#a15a4b"/><stop offset=".52" stop-color="#763d32"/>
+    <stop offset=".55" stop-color="#d89078"/><stop offset=".73" stop-color="#ffd1b2"/>
+    <stop offset="1" stop-color="#bd715f"/>
+  </linearGradient>
+  <clipPath id="letter-light"><use href="#letters"/></clipPath>
+  <radialGradient id="fog-vignette">
+    <stop stop-color="white"/>
+    <stop offset=".58" stop-color="white" stop-opacity=".93"/>
+    <stop offset=".87" stop-color="white" stop-opacity=".3"/>
+    <stop offset="1" stop-color="white" stop-opacity="0"/>
+  </radialGradient>
+  <mask id="fog-frame" maskUnits="userSpaceOnUse" x="0" y="0" width="1280" height="720" style="mask-type:alpha">
+    <ellipse cx="646" cy="435" rx="590" ry="261" fill="url(#fog-vignette)"/>
+  </mask>
+  <filter id="edge-smoke-filter" x="-24%" y="-34%" width="148%" height="168%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".012 .026" numOctaves="3" seed="21" result="flow"/>
+    <feDisplacementMap id="smoke-distortion" in="SourceGraphic" in2="flow" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="3.1"/>
+  </filter>
+  <filter id="assembly-smog-filter" filterUnits="userSpaceOnUse" x="0" y="105" width="760" height="470" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".013 .027" numOctaves="3" seed="21" result="flow"/>
+    <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="expanded"/>
+    <feDisplacementMap id="assembly-flow" in="expanded" in2="flow" scale="23" xChannelSelector="R" yChannelSelector="G"/>
+    <feGaussianBlur stdDeviation="3.1" result="wisps"/>
+    <feFlood flood-color="#8290a4"/>
+    <feComposite in2="wisps" operator="in"/>
+  </filter>
+  <g id="smoke-source" fill="none">
+    <use href="#letters" stroke-width="5.5"/>
+    <use href="#arch"/><use href="#roof"/><use href="#waves"/>
+    <path d="M64 461h402" stroke-width="2"/>
+  </g>
+  <g id="archPieces" fill="none" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M513 330v-28a85 85 0 0 1 85-85"/>
+    <path d="M598 217a85 85 0 0 1 85 85v28"/>
+    <path d="M546 307v-13a52 52 0 0 1 52-52"/>
+    <path d="M598 242a52 52 0 0 1 52 52v13"/>
+    <path d="M514 293h32"/><path d="m529 255 23 13"/><path d="m560 226 13 22"/>
+    <path d="M598 217v25"/><path d="m636 226-13 22"/><path d="m667 255-23 13"/><path d="M650 293h32"/>
+    <path d="M513 334v92a85 85 0 0 0 85 85"/><path d="M598 511a85 85 0 0 0 85-85v-92"/>
+  </g>
+  <g id="roofPieces" fill="none" stroke-width="4.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m492 345 106-67"/><path d="m598 278 107 67"/>
+    <path d="M532 322v74m132-74v77"/>
+    <path d="M573 393v-54a25 25 0 0 1 50 0v64"/>
+    <path d="M532 345h41m50 0h41"/><path d="M532 363h41m50 0h41"/><path d="M532 381h41m50 0h41"/>
+    <circle cx="598.5" cy="298" r="2.3"/>
+  </g>
+  <g id="wavePieces" fill="none" stroke-width="4.1" stroke-linecap="round">
+    <path d="M514 401c32-17 63-10 91-1 30 8 55 5 77-5"/>
+    <path d="M516 443c34-1 52-19 75-30 40-19 46 13 91 16"/>
+    <path d="M519 453c34 3 58-16 86-22 25-6 46-2 75 9"/>
+    <path d="M532 475c22 9 38 16 62 3 25-14 48-43 83-34"/>
+    <path d="M592 479c26-11 46-12 71-3"/><path d="M584 509c18-17 40-20 58-12"/>
+  </g>
+</defs>
+<rect class="art-backdrop" width="1280" height="720" fill="#000"/>
+<g mask="url(#fog-frame)" aria-hidden="true">
+  <g transform="translate(280 0)">
+    <g id="assembly-smog" filter="url(#assembly-smog-filter)" opacity="0">
+      <use id="assembly-wake" href="#logo-parts" opacity=".48"/>
+      <use id="assembly-rim" href="#logo-parts" opacity=".72"/>
+    </g>
+    <g id="edge-smoke" filter="url(#edge-smoke-filter)" opacity="0">
+      <use id="smoke-far" href="#smoke-source" stroke="#4b5667"/>
+      <use id="smoke-mid" href="#smoke-source" stroke="#828b9a"/>
+      <use id="smoke-near" href="#smoke-source" stroke="#b1b4be"/>
+    </g>
+  </g>
+</g>
+<g transform="translate(280 0)">
+  <g id="logo-parts"></g>
+  <g id="highlight" clip-path="url(#letter-light)" opacity="0"><rect id="beam" x="-85" width="170" y="224" height="215" fill="url(#sweep)"/></g>
+  <line id="rule-tip" x1="64" y1="461" x2="64" y2="461" stroke="#ffe1cc" stroke-width="2" stroke-linecap="round"/>
+  <line id="rule" x1="64" y1="461" x2="64" y2="461" stroke="#a67a70" stroke-opacity=".75"/>
+  <text id="tag" x="64" y="505" fill="#eba69b" font-family="Arial, sans-serif" font-weight="300" font-size="31" textLength="402" lengthAdjust="spacingAndGlyphs" opacity="0">KITCHEN • BAR • BANQUET</text>
+</g>
+</svg>
+<div class="controls"><button type="button" id="play">Play</button><label for="scrub" hidden>Animation time</label><input id="scrub" type="range" min="0" max="4" step=".001" value="0" aria-label="Animation time"><output id="time">0.00 s</output></div>
+</div>
+</main>
+<script>
+const ns = 'http://www.w3.org/2000/svg';
+const duration = 4;
+const byId = id => document.getElementById(id);
+const clamp = value => Math.max(0, Math.min(1, value));
+const range = (time, start, end) => clamp((time - start) / (end - start));
+const embed = new URLSearchParams(location.search).has('embed');
+document.body.classList.toggle('embed', embed);
+if (embed) document.getElementById('art').setAttribute('viewBox', '245 105 800 520');
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function addUse(parent, id, paint, line) {
+  const use = document.createElementNS(ns, 'use');
+  use.setAttribute('href', '#' + id);
+  use.setAttribute('fill', paint);
+  if (line) use.setAttribute('stroke', paint);
+  parent.append(use);
+  return use;
+}
+
+function assemble(source, id, start, end, depth, drift, angle, line = true) {
+  source.id = id;
+  const box = source.getBBox();
+  const centerX = box.x + box.width / 2;
+  const centerY = box.y + box.height / 2;
+  const parent = source.parentElement;
+  const definition = document.createElementNS(ns, 'g');
+  for (const attr of parent.attributes) {
+    if (attr.name !== 'id') definition.setAttribute(attr.name, attr.value);
+  }
+  const copy = source.cloneNode();
+  copy.removeAttribute('id');
+  definition.id = id + '-shape';
+  definition.append(copy);
+  byId('art').querySelector('defs').append(definition);
+  const shape = definition.id;
+  const group = document.createElementNS(ns, 'g');
+  byId('logo-parts').append(group);
+  const sides = Array.from({length: 9}, () => addUse(group, shape, 'url(#side)', line));
+  const face = addUse(group, shape, line ? 'url(#metal)' : 'url(#polish)', line);
+  const bevel = addUse(group, shape, 'none', true);
+  bevel.setAttribute('stroke', 'url(#edge)');
+  bevel.setAttribute('stroke-width', line ? '.35' : '.65');
+  return time => {
+    const progress = range(time, start, end);
+    const remaining = (1 - progress) ** 3;
+    const impact = Math.sin(Math.PI * progress) ** 3;
+    const height = progress * depth + impact * depth * 1.8;
+    group.setAttribute('opacity', range(progress, 0, .26));
+    sides.forEach((side, index) => {
+      const z = height * index / sides.length;
+      side.setAttribute('transform', `translate(${z * .62} ${z * .78})`);
+    });
+    const x = drift[0] * remaining;
+    const y = drift[1] * remaining;
+    const compression = 1 - remaining * (line ? .7 : .88);
+    group.setAttribute('transform',
+      `translate(${x} ${y}) translate(${centerX} ${centerY}) rotate(${angle * remaining}) scale(${compression} 1) translate(${-centerX} ${-centerY})`);
+    face.setAttribute('opacity', .55 + .45 * range(progress, 0, .7));
+    bevel.setAttribute('opacity', .26 + impact * .6);
+  };
+}
+
+const children = id => Array.from(byId(id).children);
+const parts = [
+  ...children('wavePieces').map((path, i) =>
+    assemble(path, 'wave-' + i, .04 + i * .065, .52 + i * .069, 3.1, [i % 2 ? 78 : -68, 24 - i * 4], i % 2 ? 13 : -12)),
+  ...children('roofPieces').map((path, i) =>
+    assemble(path, 'roof-' + i, .24 + i * .033, .80 + i * .036, 4.1, [i % 2 ? 51 : -48, -38 + i * 9], i % 2 ? -25 : 25)),
+  ...children('archPieces').map((path, i) =>
+    assemble(path, 'arch-' + i, .34 + i * .027, .86 + i * .027, 4.3, [i % 2 ? 95 : -95, -72], i % 2 ? 37 : -37)),
+  ...children('letters').map((letter, i) => {
+    const column = i % 5;
+    const start = 1.20 + (4 - column) * .158 + (i >= 5 ? .055 : 0);
+    return assemble(letter, 'letter-' + i, start, start + .50, 7.3, [58, i < 5 ? 41 : 62], i < 5 ? -13 : 13, false);
+  }),
+];
+
+function render(seconds) {
+  const time = clamp(seconds / duration) * duration;
+  parts.forEach(update => update(time));
+  const build = range(time, .04, 2.95);
+  const release = range(time, 2.72, 3.62);
+  const swirl = 1 - Math.cos(build * Math.PI * 4);
+  byId('assembly-smog').setAttribute('opacity', .8 * range(time, .04, .27) * (1 - release));
+  byId('assembly-flow').setAttribute('scale', 23 + 12 * swirl);
+  byId('assembly-rim').setAttribute('transform', `translate(${-2 + swirl * 2} ${-5 - swirl * 3})`);
+  byId('assembly-wake').setAttribute('transform', `translate(${5 - swirl * 5} ${-16 - swirl * 7})`);
+  const smoke = range(time, 2.80, 4);
+  byId('edge-smoke').setAttribute('opacity', .88 * range(smoke, 0, .20));
+  byId('smoke-distortion').setAttribute('scale', 2 + smoke * 102);
+  byId('smoke-near').setAttribute('transform', `translate(${-9 * smoke} ${-18 * smoke})`);
+  byId('smoke-near').setAttribute('opacity', .82 - smoke * .63);
+  byId('smoke-mid').setAttribute('transform', `translate(${20 * smoke} ${-39 * smoke})`);
+  byId('smoke-mid').setAttribute('opacity', .29 + smoke * .25);
+  byId('smoke-far').setAttribute('transform', `translate(${-32 * smoke} ${-68 * smoke})`);
+  byId('smoke-far').setAttribute('opacity', smoke * .64);
+  const sweep = range(time, 1.2, 2.4);
+  const offset = 525 - 550 * sweep;
+  byId('highlight').setAttribute('opacity', Math.sin(Math.PI * sweep) * .53);
+  byId('sweep').setAttribute('gradientTransform', `translate(${offset} 0)`);
+  byId('beam').setAttribute('x', offset - 85);
+  const line = range(time, 2.4, 2.83);
+  const tip = 64 + 402 * line;
+  byId('rule').setAttribute('x2', tip);
+  byId('rule').setAttribute('opacity', time > 2.4 ? 1 : 0);
+  byId('rule-tip').setAttribute('x1', Math.max(64, tip - 19));
+  byId('rule-tip').setAttribute('x2', tip);
+  byId('rule-tip').setAttribute('opacity', Math.sin(Math.PI * line));
+  byId('tag').setAttribute('opacity', range(time, 2.48, 2.94));
+  byId('scrub').value = time;
+  byId('time').textContent = time.toFixed(2) + ' s';
+}
+
+// In an embedded page, set progress directly or send it from the parent iframe.
+window.setLogoProgress = progress => render(clamp(Number(progress) || 0) * duration);
+addEventListener('message', event => {
+  if (embed && event.source === parent && event.data?.type === 'stone-house-logo-progress' &&
+      typeof event.data.progress === 'number') window.setLogoProgress(event.data.progress);
+});
+
+let playback = 0;
+function syncScroll() {
+  cancelAnimationFrame(playback);
+  const journey = byId('journey');
+  const distance = journey.offsetHeight - byId('stage').offsetHeight;
+  window.setLogoProgress(motion.matches ? 1 : -journey.getBoundingClientRect().top / Math.max(1, distance));
+}
+
+byId('play').addEventListener('click', () => {
+  cancelAnimationFrame(playback);
+  if (motion.matches) { render(duration); return; }
+  const start = performance.now();
+  render(0);
+  function tick(now) {
+    const elapsed = (now - start) / 1000;
+    render(elapsed);
+    if (elapsed < duration) playback = requestAnimationFrame(tick);
+  }
+  playback = requestAnimationFrame(tick);
+});
+byId('scrub').addEventListener('input', event => {
+  cancelAnimationFrame(playback);
+  render(event.target.valueAsNumber);
+});
+if (embed) render(motion.matches ? duration : 0);
+else {
+  addEventListener('scroll', syncScroll, {passive: true});
+  addEventListener('resize', syncScroll);
+  motion.addEventListener('change', syncScroll);
+  syncScroll();
+}
+</script>
+</html>
