@@ -150,3 +150,34 @@
   .chapter:not(.chapter-orbit) .eyebrow{margin-bottom:8px}
   .chapter:not(.chapter-orbit) .visit-links{margin-top:10px}
 }
+
+.flight-venue-fallback{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.flight-graphics[data-visual=unavailable] .flight-venue-fallback{display:block}
+[data-theme=light] .primary:hover,[data-theme=light] .filled:hover{background:#65342a;color:#fff9f5;border-color:#65342a}
+[data-theme=light] .chapter .primary:hover,[data-theme=light] .venue-hero .filled:hover{background:#ffd6c9;color:#25110e;border-color:#ffd6c9}
+[data-theme=light] .chapter .outline,[data-theme=light] .hud .sound,[data-theme=light] .venue-hero .venue-button:not(.filled){background:#14090af0;color:#fff4ef;border-color:#e5a3907d}
+[data-theme=light] .venue-reel-load,[data-theme=light] .reel-poster,[data-theme=light] .venue-image-credit{color:#fff4ef}
+[data-theme=light] .venue-image-credit{--gold:#ebb39f}
+[data-theme=light] .club-creative-film figcaption p,[data-theme=light] .venue-card p,[data-theme=light] .venue-fineprint{color:#573c37}
+[data-theme=light] .chapter .entrance-link,[data-theme=light] .chapter .visit-links a{color:#f4cdbd}
+@media(max-width:800px) and (orientation:portrait){
+  .flight .venue-canvas,.flight .outgoing-venue,.flight .flight-venue-fallback{top:65px;bottom:auto;height:calc(68svh - 65px)}
+  .flight[data-visual]::after{content:"";position:absolute;inset:54svh 0 0;background:linear-gradient(transparent,#090507 35%);opacity:var(--venue-presence,0);pointer-events:none}
+  .flight .flight-vignette{z-index:1}
+  .flight .flight-unavailable{z-index:2;bottom:35%;right:12px;left:12px;text-align:center}
+  .gallery-model{min-height:0;aspect-ratio:4/3}
+  .chapter:not(.chapter-orbit):not(.chapter-india):not(.chapter-pune){padding-block:40svh 76px}
+  .chapter:not(.chapter-orbit) h2{font-size:clamp(32px,8.6vw,53px)}
+  .chapter .intro{margin-block:10px 13px}
+}
+@media(max-width:600px){
+  .venue-form input,.venue-form select,.venue-form textarea,.enquiry-draft textarea,.detail input,.detail select{font-size:16px}
+  .detail{max-width:calc(100% - 24px);max-height:calc(100dvh - 24px);padding:17px}
+  .detail form{gap:9px}
+  .venue-actions a,.venue-filters button,.outline,.theme-toggle{min-height:44px}
+  .venue-hero{min-height:65svh}
+}
+@media(max-width:360px){
+  .top .brand small,.venue-top .brand small{display:none}
+  .top .reserve,.venue-top>.venue-button,.mobile-nav,.venue-menu-toggle{padding-inline:6px}
+}

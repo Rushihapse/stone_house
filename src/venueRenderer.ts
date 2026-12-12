@@ -306,11 +306,17 @@ export function createVenueRenderer(canvas:HTMLCanvasElement,onTextureReady:()=>
       const forward=direction(look.map((x,i)=>x-eye[i]) as Point)
       const side=direction(cross(forward,[0,1,0]))
       const up=cross(side,forward)
-      for(let i=0;i<3;i++)eye[i]+=side[i]*(aim[0]*.46-(compact?0:.77))+up[i]*((compact?.57:0)-aim[1]*.23)
+      const aspect=canvas.width/Math.max(1,canvas.height)
+      const portrait=compact?1-smoothstep(.85,1.34,aspect):0
+      for(let i=0;i<3;i++){
+        eye[i]+=side[i]*(aim[0]*.46-.77*(1-portrait))+up[i]*(portrait*.12-aim[1]*.23)
+      }
       gl.viewport(0,0,canvas.width,canvas.height)
       gl.clearColor(...world.clear,concept&&!concept.enclosed?0:1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
       gl.uniform3f(u.eye,...eye);gl.uniform3f(u.forward,...forward);gl.uniform3f(u.side,...side);gl.uniform3f(u.up,...up)
-      gl.uniform1f(u.aspect,canvas.width/canvas.height);gl.uniform1f(u.lens,compact?.80-.05*t:.67-.09*t)
+      // Keep a minimum horizontal field of view on narrow screens.
+      const lens=Math.max(.67-.09*t,portrait*(.73-.07*t)/aspect)
+      gl.uniform1f(u.aspect,aspect);gl.uniform1f(u.lens,lens)
       gl.uniform3f(u.atmosphere,...world.clear);gl.uniform1f(u.pulse,1)
       const [first,second,third]=(concept?.lamps??lamps)[stage-1]
       gl.uniform4f(u.lampA,...first);gl.uniform4f(u.lampB,...second);gl.uniform4f(u.lampC,...third)

@@ -102,7 +102,7 @@ function Gallery() {
   const [stage,setStage]=useState(1)
   return <section className="members-section venue-split" id="page-details">
     <div>
-      <div className="gallery-model"><Flight key={stage} stage={stage}/></div>
+      <div className="gallery-model"><Flight stage={stage}/></div>
       <div className="venue-filters" aria-label="Choose a 3D venue view">
         {['Entrance','Dining','Bar','Terrace','Banquet entrance','Banquet hall'].map((label,index)=><button key={label} type="button" aria-pressed={stage===index+1} onClick={()=>setStage(index+1)}>{label}</button>)}
       </div>
