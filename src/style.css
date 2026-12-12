@@ -191,3 +191,10 @@
   .telemetry strong{font-size:12px;letter-spacing:.04em;text-transform:none}
   .hud .sound{min-height:44px}
 }
+
+@media(max-width:800px){
+  .opening-photograph video{filter:brightness(1.02) saturate(.92)}
+  .opening-photograph::after{background:linear-gradient(0deg,#000 3%,#000d 32%,#0b060925 64%,#0b060936 94%)}
+  .flight[data-venue-active=true]:has(.logo-intro) .flight-vignette{background:linear-gradient(0deg,#030102f2 3%,#06030570 31%,transparent 59%)}
+  .flight[data-venue-active=true] .navigation-canvas{visibility:hidden}
+}

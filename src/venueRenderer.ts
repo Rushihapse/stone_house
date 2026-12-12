@@ -26,7 +26,7 @@ varying vec3 surfacePoint;
 uniform vec3 atmosphere;
 uniform highp vec3 eye;
 uniform vec4 lampA, lampB, lampC;
-uniform float pulse;
+uniform float pulse, fillLight;
 uniform sampler2D contactMap, surfaceAtlas, logoTexture;
 uniform vec4 logoRegion;
 float material(float id){return 1.-step(.25,abs(finish-id));}
@@ -119,7 +119,7 @@ void main(){
   float upper=normal.y*.5+.5;
   float bounce=.66+.34*smoothstep(.03,.52,p.y);
   vec3 ambient=mix(vec3(.19,.135,.105),vec3(.27,.34,.38),upper);
-  vec3 lighting=albedo*ambient*bounce;
+  vec3 lighting=albedo*(ambient+fillLight*vec3(1.,.88,.78))*bounce;
   lighting+=albedo*vec3(.18,.16,.14)*max(dot(normal,normalize(vec3(-.6,.9,.5))),0.);
   lighting+=lamp(lampA,normal,view,albedo,rough,metal,vec3(1.,.72,.46));
   lighting+=lamp(lampB,normal,view,albedo,rough,metal,vec3(1.,.83,.65));
@@ -168,8 +168,8 @@ const lamps: [number,number,number,number][][]=[
 
 export function createVenueRenderer(canvas:HTMLCanvasElement,onTextureReady:()=>void,concept?:{
   world:typeof stageWorld; shots:typeof shots; lamps:typeof lamps; texture?:string; enclosed?:boolean
-}){
-  const context=canvas.getContext('webgl',{alpha:Boolean(concept),antialias:true,depth:true,powerPreference:'low-power'})
+}, mobileProfile=false){
+  const context=canvas.getContext('webgl',{alpha:Boolean(concept),antialias:!mobileProfile,depth:true,powerPreference:'low-power'})
   if(!context)return
   const gl=context
   const program=gl.createProgram()
@@ -189,6 +189,7 @@ export function createVenueRenderer(canvas:HTMLCanvasElement,onTextureReady:()=>
   if(fragment)gl.deleteShader(fragment)
   if(!gl.getProgramParameter(program,gl.LINK_STATUS)){gl.deleteProgram(program);return}
   gl.useProgram(program);gl.enable(gl.DEPTH_TEST)
+  gl.uniform1f(gl.getUniformLocation(program,'fillLight'),mobileProfile?.11:0)
   const point=gl.getAttribLocation(program,'point'),paint=gl.getAttribLocation(program,'paint')
   gl.enableVertexAttribArray(point);gl.enableVertexAttribArray(paint)
   const uniform=(name:string)=>gl.getUniformLocation(program,name)

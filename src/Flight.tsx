@@ -27,21 +27,22 @@ export function Flight({progress,stage:fixedStage}:{progress?:RefObject<number>;
     let compact=false, needsResize=true, sceneFade:Animation|undefined
     let videoPlaying=false
     const video=openingVideo.current
-    let tried=false, frame=0, lastTick=-Infinity, drawn=-1
+    let tried=false, frame=0, lastTick=-Infinity, lastDraw=-Infinity, drawn=-1
     const navigationGraphics=fixedStage===undefined?createNavigationGraphics(()=>{drawn=-1;lastTick=-Infinity}):undefined
     let current=fixedStage??progress?.current??0
     const resize=()=>{
       compact=layers.clientWidth<800||!interactive.matches
       const density=compact?1:1.5
-      function fit(canvas:HTMLCanvasElement){
+      function fit(canvas:HTMLCanvasElement,pixelBudget:number){
         const width=Math.max(1,canvas.clientWidth),height=Math.max(1,canvas.clientHeight)
-        const scale=Math.min(window.devicePixelRatio||1,density,1440/width,900/height)
+        const scale=Math.min(window.devicePixelRatio||1,density,1440/width,900/height,Math.sqrt(pixelBudget/(width*height)))
         const w=Math.max(1,Math.round(width*scale)),h=Math.max(1,Math.round(height*scale))
         if(w===canvas.width&&h===canvas.height)return false
         canvas.width=w;canvas.height=h
         return true
       }
-      const mapResized=fit(maps),venueResized=fit(models)
+      const mapResized=fit(maps,compact?320_000:Infinity)
+      const venueResized=fit(models,compact?220_000:Infinity)
       if(venueResized){
         fade.width=models.width;fade.height=models.height
         dissolveStart=-Infinity
@@ -56,13 +57,14 @@ export function Flight({progress,stage:fixedStage}:{progress?:RefObject<number>;
       }
       const interval=compact&&current>.46 ? 1000/30 : 0
       if(now-lastTick<interval-.75)return
-      const elapsed=Math.min(64,now-lastTick)
-      lastTick=interval&&elapsed<64 ? Math.max(now-interval,lastTick+interval) : now
+      const elapsed=Math.min(64,now-lastDraw)
+      lastDraw=now
+      lastTick=interval&&now-lastTick<64 ? Math.max(now-interval,lastTick+interval) : now
       const target=fixedStage??progress?.current??0
       const reduced=motion.matches||fixedStage!==undefined
       const selected=reduced?flightStages.reduce<number>((best,next)=>Math.abs(next-target)<Math.abs(best-target)?next:best,0):target
       if(reduced)current=selected
-      else current+=(selected-current)*(1-Math.exp(-elapsed/122))
+      else current+=(selected-current)*(1-Math.exp(-elapsed/(compact?88:122)))
       if(Math.abs(current-selected)<.001)current=selected
       const resized=needsResize&&resize()
       needsResize=false
@@ -91,17 +93,17 @@ export function Flight({progress,stage:fixedStage}:{progress?:RefObject<number>;
       }
       const arrival=smoothstep(.46,.605,current)
       const localProgress=stage===1?smoothstep(.48,1.50,current):Math.max(0,Math.min(1,current-stage+.5))
-      if(current<.66 && ctx)navigationGraphics?.draw(ctx,maps.width,maps.height,current,reduced)
+      if(current<.605 && ctx)navigationGraphics?.draw(ctx,maps.width,maps.height,current,reduced)
       if(arrival>0&&!tried){
         tried=true
-        renderer=createVenueRenderer(models,refresh)
+        renderer=createVenueRenderer(models,refresh,undefined,compact)
       }
       if(arrival>0&&renderer){
         if(!reduced&&fadeContext&&previousStage&&previousStage!==stage&&Math.abs(previousStage-stage)===1){
           if(compact){
             // Avoid copying the WebGL framebuffer to a 2D canvas on phones.
             sceneFade?.cancel()
-            sceneFade=models.animate([{opacity:arrival*.66},{opacity:arrival}],{duration:240,easing:'ease-out'})
+            sceneFade=models.animate([{opacity:arrival*.88},{opacity:arrival}],{duration:190,easing:'ease-out'})
           }else{
             renderer.render(previousStage,previousProgress,now/1000,models.width/models.height<1.34,[viewX,viewY])
             fadeContext.drawImage(models,0,0)
@@ -124,6 +126,8 @@ export function Flight({progress,stage:fixedStage}:{progress?:RefObject<number>;
         fallbackStage=stage
       }
       layers.dataset.visual=fallbackVisible?'unavailable':'available'
+      const venueActive=arrival>=1?'true':'false'
+      if(layers.dataset.venueActive!==venueActive)layers.dataset.venueActive=venueActive
       layers.style.setProperty('--venue-presence',String(arrival))
       drawn=current
     }
